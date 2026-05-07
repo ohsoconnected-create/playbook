@@ -1,0 +1,364 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'DM Sans', sans-serif; background: #fff5ec; color: #1a1a1a; }
+
+.urgency-bar { background: #ff7520; padding: 12px 24px; text-align: center; }
+.urgency-bar p { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(11px, 2vw, 14px); letter-spacing: 2px; text-transform: uppercase; color: #fff5ec; }
+.urgency-bar span { color: #1a1a1a; }
+
+.hero { min-height: 100vh; background: #fff5ec; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 24px; }
+.brand { font-size: 11px; letter-spacing: 4px; color: #de8948; text-transform: uppercase; margin-bottom: 28px; }
+.hero h1 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(48px, 9vw, 96px); font-weight: 900; line-height: 0.95; color: #1a1a1a; text-transform: uppercase; letter-spacing: -1px; margin-bottom: 16px; }
+.hero h1 span { color: #ff7520; }
+.hero-sub { font-family: 'Georgia', serif; font-size: clamp(18px, 3vw, 28px); color: #de8948; font-style: italic; margin-bottom: 40px; }
+
+.event-meta { display: flex; gap: 28px; justify-content: center; flex-wrap: wrap; margin-bottom: 44px; }
+.meta-item { text-align: center; }
+.meta-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #d7c7b1; margin-bottom: 4px; }
+.meta-value { font-size: 14px; font-weight: 500; color: #1a1a1a; }
+
+.cta-group { display: flex; flex-direction: column; gap: 12px; align-items: center; width: 100%; max-width: 380px; }
+.btn-primary { width: 100%; background: #ff7520; color: #fff5ec; border: none; padding: 18px 32px; font-family: Impact, 'Arial Black', sans-serif; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; text-decoration: none; display: block; text-align: center; }
+.btn-primary:hover { background: #de8948; }
+.btn-secondary { width: 100%; background: transparent; color: #1a1a1a; border: 1.5px solid #d7c7b1; padding: 14px 32px; font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; text-decoration: none; display: block; text-align: center; }
+.btn-secondary:hover { border-color: #de8948; color: #de8948; }
+.btn-dark { width: 100%; background: #1a1a1a; color: #fff5ec; border: none; padding: 18px 32px; font-family: Impact, 'Arial Black', sans-serif; font-size: 16px; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; text-decoration: none; display: block; text-align: center; }
+.btn-dark:hover { background: #333; }
+.price-note { font-size: 11px; color: #d7c7b1; margin-top: 4px; letter-spacing: 1px; }
+.strike { text-decoration: line-through; color: #d7c7b1; }
+
+.section-label { font-size: 10px; letter-spacing: 4px; text-transform: uppercase; color: #de8948; margin-bottom: 20px; }
+.divider { width: 1px; height: 64px; background: #d7c7b1; margin: 0 auto; }
+
+.deliverables-section { padding: 72px 24px; max-width: 800px; margin: 0 auto; }
+.deliverables-section h2 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(28px, 5vw, 52px); text-transform: uppercase; color: #1a1a1a; margin-bottom: 36px; line-height: 1; letter-spacing: 1px; }
+.deliverables { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: #d7c7b1; }
+.deliverable { background: #fff5ec; padding: 28px 20px; }
+.deliverable-num { font-family: Impact, sans-serif; font-size: 28px; color: #ff7520; margin-bottom: 8px; line-height: 1; }
+.deliverable-title { font-size: 15px; font-weight: 500; color: #1a1a1a; margin-bottom: 6px; }
+.deliverable-desc { font-size: 12px; color: #d7c7b1; line-height: 1.6; }
+
+.agenda-section { background: #1a1a1a; padding: 72px 24px; }
+.agenda-inner { max-width: 800px; margin: 0 auto; }
+.agenda-section .section-label { color: #de8948; }
+.agenda-section h2 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(28px, 5vw, 52px); text-transform: uppercase; color: #fff5ec; margin-bottom: 48px; line-height: 1; letter-spacing: 1px; }
+.agenda-item { display: grid; grid-template-columns: 90px 1fr; gap: 24px; padding: 24px 0; border-bottom: 1px solid #2a2a2a; }
+.agenda-item:last-child { border-bottom: none; }
+.agenda-time { font-family: Impact, 'Arial Black', sans-serif; font-size: 14px; color: #ff7520; letter-spacing: 1px; padding-top: 2px; }
+.agenda-tag { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: #de8948; margin-bottom: 5px; }
+.agenda-title { font-size: 15px; font-weight: 500; color: #fff5ec; margin-bottom: 4px; line-height: 1.3; }
+.agenda-speaker { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #ff7520; margin-bottom: 7px; }
+.agenda-desc { font-size: 13px; color: #555; line-height: 1.6; font-weight: 300; }
+.agenda-simple .agenda-title { color: #d7c7b1; font-weight: 400; }
+
+.webinar-section { background: #de8948; padding: 72px 24px; }
+.webinar-inner { max-width: 800px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.webinar-section .section-label { color: #fff5ec; opacity: 0.7; }
+.webinar-section h2 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(28px, 4vw, 48px); text-transform: uppercase; color: #fff5ec; line-height: 1; letter-spacing: 1px; margin-bottom: 12px; }
+.webinar-desc { font-size: 14px; color: #fff5ec; opacity: 0.85; line-height: 1.7; font-weight: 300; margin-bottom: 28px; }
+.webinar-meta { margin-bottom: 28px; }
+.webinar-meta-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(255,245,236,0.2); }
+.webinar-meta-item:last-child { border-bottom: none; }
+.webinar-meta-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,245,236,0.6); min-width: 70px; }
+.webinar-meta-value { font-size: 14px; font-weight: 500; color: #fff5ec; }
+.webinar-presenters { padding: 24px; background: rgba(0,0,0,0.15); }
+.webinar-presenters-label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,245,236,0.6); margin-bottom: 16px; }
+.presenter-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; }
+.presenter-initial { width: 32px; height: 32px; border-radius: 50%; background: #ff7520; display: flex; align-items: center; justify-content: center; font-family: Impact, sans-serif; font-size: 12px; color: #fff5ec; flex-shrink: 0; }
+.presenter-name { font-size: 13px; font-weight: 500; color: #fff5ec; }
+.presenter-role { font-size: 11px; color: rgba(255,245,236,0.6); }
+
+.for-you { padding: 72px 24px; background: #1a1a1a; }
+.for-you-inner { max-width: 800px; margin: 0 auto; }
+.for-you .section-label { color: #de8948; }
+.for-you h2 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(24px, 4vw, 44px); text-transform: uppercase; color: #fff5ec; margin-bottom: 28px; line-height: 1; letter-spacing: 1px; }
+.audience-list { list-style: none; }
+.audience-list li { padding: 14px 0; border-bottom: 1px solid #2a2a2a; font-size: 15px; color: #888; font-weight: 300; display: flex; align-items: center; gap: 12px; }
+.audience-list li:last-child { border-bottom: none; }
+.audience-list li::before { content: '—'; color: #ff7520; }
+
+.facilitators { padding: 72px 24px; max-width: 800px; margin: 0 auto; }
+.facilitators h2 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(24px, 4vw, 44px); text-transform: uppercase; color: #1a1a1a; margin-bottom: 36px; line-height: 1; letter-spacing: 1px; }
+.facilitator-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px; }
+.facilitator-card { border-top: 3px solid #ff7520; padding-top: 16px; }
+.facilitator-card.guest { border-top-color: #d7c7b1; }
+.facilitator-name { font-weight: 500; font-size: 15px; margin-bottom: 2px; color: #1a1a1a; }
+.facilitator-role { font-size: 11px; color: #de8948; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.facilitator-card.guest .facilitator-role { color: #d7c7b1; }
+.facilitator-bio { font-size: 12px; color: #d7c7b1; line-height: 1.6; }
+
+.pricing-section { background: #fff5ec; padding: 72px 24px; }
+.pricing-inner { max-width: 600px; margin: 0 auto; text-align: center; }
+.pricing-section h2 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(28px, 5vw, 52px); text-transform: uppercase; color: #1a1a1a; margin-bottom: 6px; line-height: 1; letter-spacing: 1px; }
+.pricing-sub { color: #d7c7b1; font-size: 13px; margin-bottom: 40px; font-weight: 300; }
+.price-tiers { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #d7c7b1; margin-bottom: 16px; }
+.price-tier { background: #fff5ec; padding: 28px 20px; text-align: center; }
+.price-tier.featured { background: #1a1a1a; }
+.tier-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: #d7c7b1; margin-bottom: 4px; }
+.tier-badge { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: #ff7520; margin-bottom: 6px; display: block; }
+.tier-price { font-family: Impact, sans-serif; font-size: 48px; color: #1a1a1a; line-height: 1; margin-bottom: 4px; }
+.price-tier.featured .tier-price { color: #fff5ec; }
+.price-tier.featured .tier-label { color: #888; }
+.tier-note { font-size: 11px; color: #d7c7b1; line-height: 1.5; }
+.pricing-footnote { font-size: 12px; color: #d7c7b1; margin-top: 12px; }
+
+.final-cta { background: #1a1a1a; padding: 80px 24px; text-align: center; }
+.final-cta h2 { font-family: Impact, 'Arial Black', sans-serif; font-size: clamp(32px, 6vw, 64px); text-transform: uppercase; color: #fff5ec; line-height: 0.95; letter-spacing: 1px; margin-bottom: 8px; }
+.final-cta h2 span { color: #ff7520; }
+.final-cta-sub { font-family: 'Georgia', serif; font-size: clamp(15px, 2vw, 20px); color: #de8948; font-style: italic; margin-bottom: 40px; }
+.final-cta .cta-group { margin: 0 auto; }
+.or-divider { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: #444; text-align: center; }
+
+.site-footer { border-top: 1px solid #2a2a2a; padding: 28px 24px; text-align: center; font-size: 11px; color: #444; letter-spacing: 1px; background: #1a1a1a; }
+
+@media (max-width: 640px) {
+  .deliverables { grid-template-columns: 1fr; }
+  .webinar-inner { grid-template-columns: 1fr; }
+  .price-tiers { grid-template-columns: 1fr; }
+  .agenda-item { grid-template-columns: 75px 1fr; gap: 12px; }
+  .event-meta { gap: 16px; }
+}
+</style>
+
+<div class="urgency-bar">
+  <p>Early bird tickets <span>£70</span> · Limited slots · Price rises to £99 after the webinar on 28th May</p>
+</div>
+
+<section class="hero">
+  <p class="brand">Oh So Connected presents</p>
+  <h1>The Content<br><span>Conversion</span><br>Playbook</h1>
+  <p class="hero-sub">Capture · Create · Convert</p>
+  <div class="event-meta">
+    <div class="meta-item">
+      <div class="meta-label">Date</div>
+      <div class="meta-value">Saturday 6th June</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Time</div>
+      <div class="meta-value">11:00 AM to 3:00 PM</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Location</div>
+      <div class="meta-value">London TBC</div>
+    </div>
+    <div class="meta-item">
+      <div class="meta-label">Capacity</div>
+      <div class="meta-value">20 seats only</div>
+    </div>
+  </div>
+  <div class="cta-group">
+    <a href="https://www.eventbrite.com/e/the-content-conversion-playbook-tickets-1988815756465" class="btn-primary">Get early bird ticket £70</a>
+    <a href="https://us06web.zoom.us/meeting/register/gQCVPxeIQsO0apN4ttZn2g" class="btn-secondary">Join the free webinar first, 28th May</a>
+    <p class="price-note">Full price <span class="strike">£99</span> · Early bird slots are limited</p>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="deliverables-section">
+  <p class="section-label">What you'll leave with</p>
+  <h2>Real assets on the day</h2>
+  <div class="deliverables">
+    <div class="deliverable">
+      <div class="deliverable-num">01</div>
+      <div class="deliverable-title">60-second video</div>
+      <div class="deliverable-desc">A polished, camera-ready piece of content filmed on the day</div>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">02</div>
+      <div class="deliverable-title">B-roll footage</div>
+      <div class="deliverable-desc">Supporting visuals to elevate your content across platforms</div>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">03</div>
+      <div class="deliverable-title">Storytelling hook</div>
+      <div class="deliverable-desc">A refined hook that stops the scroll and speaks to your audience</div>
+    </div>
+  </div>
+</section>
+
+<section class="agenda-section">
+  <div class="agenda-inner">
+    <p class="section-label">The day</p>
+    <h2>What's happening<br><span style="color:#ff7520;">when</span></h2>
+    <div class="agenda-item">
+      <div class="agenda-time">11:00AM</div>
+      <div class="agenda-content agenda-simple"><div class="agenda-title">Doors open and welcome</div></div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-time">11:30AM</div>
+      <div class="agenda-content">
+        <div class="agenda-tag">Session 1</div>
+        <div class="agenda-title">Storytelling and Your Hook</div>
+        <div class="agenda-speaker">Laura Njoku</div>
+        <div class="agenda-desc">Find the story worth telling and the words to tell it. Craft a hook that's distinctly yours and stops people mid-scroll</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-time">12:30PM</div>
+      <div class="agenda-content">
+        <div class="agenda-tag">Session 2</div>
+        <div class="agenda-title">Camera Confidence</div>
+        <div class="agenda-speaker">Bociea Spence</div>
+        <div class="agenda-desc">Get comfortable in front of the lens. Film your 60-second video and B-roll in a supported, low-pressure environment</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-time">1:30PM</div>
+      <div class="agenda-content">
+        <div class="agenda-tag" style="color:#ff7520;">Special Guest</div>
+        <div class="agenda-title">How to Use Your Brand to Get Deals</div>
+        <div class="agenda-speaker">Nene Parsotam, Executive Creative Director</div>
+        <div class="agenda-desc">Turn your online presence into a commercial asset that brands actually want to partner with</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-time">1:50PM</div>
+      <div class="agenda-content">
+        <div class="agenda-tag">Session 3</div>
+        <div class="agenda-title">Content Strategy and Conversion</div>
+        <div class="agenda-speaker">Nadia Kellar</div>
+        <div class="agenda-desc">Turn your content into opportunity. Convert views into leads, clients, and income and build the consistency to keep it going</div>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-time">2:20PM</div>
+      <div class="agenda-content agenda-simple"><div class="agenda-title">Q&A and group photo</div></div>
+    </div>
+    <div class="agenda-item">
+      <div class="agenda-time">3:00PM</div>
+      <div class="agenda-content agenda-simple"><div class="agenda-title">Networking and goodie bags</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="webinar-section">
+  <div class="webinar-inner">
+    <div>
+      <p class="section-label">Not ready to commit?</p>
+      <h2>Join us<br>free first</h2>
+      <p class="webinar-desc">Get a taste of what the workshop delivers, live, practical, and free. Then decide. Attendees get an exclusive early bird offer immediately after</p>
+      <div class="webinar-meta">
+        <div class="webinar-meta-item">
+          <span class="webinar-meta-label">Date</span>
+          <span class="webinar-meta-value">Wednesday 28th May</span>
+        </div>
+        <div class="webinar-meta-item">
+          <span class="webinar-meta-label">Time</span>
+          <span class="webinar-meta-value">6:30 to 7:30 PM</span>
+        </div>
+        <div class="webinar-meta-item">
+          <span class="webinar-meta-label">Format</span>
+          <span class="webinar-meta-value">Zoom, free to attend</span>
+        </div>
+      </div>
+      <div class="cta-group" style="max-width:300px;">
+        <a href="https://us06web.zoom.us/meeting/register/gQCVPxeIQsO0apN4ttZn2g" class="btn-dark">Reserve your free spot</a>
+      </div>
+    </div>
+    <div class="webinar-presenters">
+      <div class="webinar-presenters-label">Presenting on the webinar</div>
+      <div class="presenter-row">
+        <div class="presenter-initial">N</div>
+        <div>
+          <div class="presenter-name">Nadia Kellar</div>
+          <div class="presenter-role">Community and Conversion</div>
+        </div>
+      </div>
+      <div class="presenter-row">
+        <div class="presenter-initial">L</div>
+        <div>
+          <div class="presenter-name">Laura Njoku</div>
+          <div class="presenter-role">Storytelling and Hook</div>
+        </div>
+      </div>
+      <div class="presenter-row">
+        <div class="presenter-initial">B</div>
+        <div>
+          <div class="presenter-name">Bociea Spence</div>
+          <div class="presenter-role">Camera and Content</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="for-you">
+  <div class="for-you-inner">
+    <p class="section-label">Who this is for</p>
+    <h2>You know you need<br>to show up online</h2>
+    <ul class="audience-list">
+      <li>Side hustlers building their brand alongside a 9-5</li>
+      <li>Small business owners who want customers to find them online</li>
+      <li>Early-stage creators who freeze in front of the camera</li>
+      <li>Women who are ready to stop watching and start creating</li>
+    </ul>
+  </div>
+</section>
+
+<section class="facilitators">
+  <p class="section-label">Your hosts</p>
+  <h2>The people<br>in the room</h2>
+  <div class="facilitator-grid">
+    <div class="facilitator-card">
+      <div class="facilitator-name">Nadia Kellar</div>
+      <div class="facilitator-role">Community Builder</div>
+      <div class="facilitator-bio">Founder of Oh So Connected, a space for women building businesses and personal brands</div>
+    </div>
+    <div class="facilitator-card">
+      <div class="facilitator-name">Laura Njoku</div>
+      <div class="facilitator-role">Creative Storyteller</div>
+      <div class="facilitator-bio">Strategist helping founders find their voice and tell stories that convert</div>
+    </div>
+    <div class="facilitator-card">
+      <div class="facilitator-name">Bociea Spence</div>
+      <div class="facilitator-role">Content Creator</div>
+      <div class="facilitator-bio">Creative Director turning ideas into compelling visual content</div>
+    </div>
+    <div class="facilitator-card guest">
+      <div class="facilitator-name">Nene Parsotam</div>
+      <div class="facilitator-role">In-person Special Guest</div>
+      <div class="facilitator-bio">Executive Creative Director on turning your brand presence into commercial deals</div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="pricing-inner">
+    <p class="section-label">Investment</p>
+    <h2>Join the Playbook</h2>
+    <p class="pricing-sub">Early bird slots are limited. Price rises to £99 the moment the webinar ends on 28th May</p>
+    <div class="price-tiers">
+      <div class="price-tier featured">
+        <div class="tier-label">Early bird</div>
+        <span class="tier-badge">Limited slots</span>
+        <div class="tier-price">£70</div>
+        <div class="tier-note" style="color:#888;">Expires end of webinar<br>28th May or when sold out</div>
+      </div>
+      <div class="price-tier">
+        <div class="tier-label">Full price</div>
+        <div class="tier-price">£99</div>
+        <div class="tier-note">Available after early bird<br>slots sell out</div>
+      </div>
+    </div>
+    <div class="cta-group" style="margin: 0 auto;">
+      <a href="https://www.eventbrite.com/e/the-content-conversion-playbook-tickets-1988815756465" class="btn-primary">Buy your ticket on Eventbrite</a>
+    </div>
+    <p class="pricing-footnote" style="margin-top:16px;">Tickets via Eventbrite · Secure checkout</p>
+  </div>
+</section>
+
+<section class="final-cta">
+  <h2>Start turning your<br><span>content into</span><br>opportunities</h2>
+  <p class="final-cta-sub">6th June, London, 20 seats only</p>
+  <div class="cta-group">
+    <a href="https://www.eventbrite.com/e/the-content-conversion-playbook-tickets-1988815756465" class="btn-primary">Get early bird ticket £70</a>
+    <p class="or-divider">or</p>
+    <a href="https://us06web.zoom.us/meeting/register/gQCVPxeIQsO0apN4ttZn2g" class="btn-secondary">Join the free webinar first, 28th May</a>
+    <p class="price-note">Early bird price rises to £99 after the webinar</p>
+  </div>
+</section>
+
+<footer class="site-footer">© 2025 Oh So Connected · ohsoconnected.com</footer>
